@@ -31,7 +31,7 @@ def test_cli_report(capsys):
     res = cmd_report(Args())
     assert "bpe_55C" in res
     assert "peo_60C" in res
-    assert 0.38 <= res["bpe_55C"]["share_conc"] <= 0.46  # ~40-44% concentration polarization bottleneck
+    assert res["bpe_55C"]["share_conc"] == pytest.approx(0.396, abs=0.002)  # concentration polarization bottleneck
     captured = capsys.readouterr()
     assert "Condition 1: KIT BPE-LiTFSI" in captured.out
 

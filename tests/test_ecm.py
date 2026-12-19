@@ -73,7 +73,7 @@ def test_cell_resistance_budget_and_shares(standard_cell):
 
 
 def test_concentration_polarization_dominance():
-    """Verifies that at BPE measured t+ = 0.147 and 55°C, concentration polarization is the primary bottleneck (40~45%)."""
+    """Verifies that at BPE measured t+ = 0.147 and 55°C, concentration polarization is the primary bottleneck (39.6% of total ASR, dV 1.082 V)."""
     cell_55C = CellParameters(L_sep=30e-4, L_cath=60e-4, eps=0.30, R_int=116.8, t_plus=0.147, i=1.5e-3)
     sig_55C = 6.1e-5  # BPE-LiTFSI 15:1 measured conductivity at 55°C (S/cm)
     b = cell_resistance_breakdown(sig_55C, cell=cell_55C, include_conc=True)
@@ -81,8 +81,9 @@ def test_concentration_polarization_dominance():
     # R_conc / R_sep = (1/0.147 - 1) ~ 5.8
     assert b["R_conc"] / b["R_sep"] == pytest.approx(1.0 / 0.147 - 1.0, rel=1e-3)
 
-    # Concentration polarization share should be around 40% ~ 46% (matches 44% in slides/README)
-    assert 0.38 <= b["share_conc"] <= 0.48
+    # Reference values reproduced by `ecm-spe report` (README "입력 → 출력 예시")
+    assert b["share_conc"] == pytest.approx(0.396, abs=0.002)
+    assert b["dV_0p5C"] == pytest.approx(1.082, abs=0.002)
     assert b["share_conc"] > b["share_sep"]
     assert b["share_conc"] > b["share_cath"]
 
