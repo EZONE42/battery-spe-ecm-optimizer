@@ -48,8 +48,8 @@ dev = [
 ecm-spe = "ecm_spe.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/EZONE42/ecm-spe-optimizer"
-Repository = "https://github.com/EZONE42/ecm-spe-optimizer"
+Homepage = "https://github.com/EZONE42/battery-spe-ecm-optimizer"
+Repository = "https://github.com/EZONE42/battery-spe-ecm-optimizer"
 
 [tool.setuptools.packages.find]
 include = ["ecm_spe*"]
