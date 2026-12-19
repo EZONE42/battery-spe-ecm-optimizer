@@ -6,8 +6,8 @@ authors:
 title: "ECM-SPE Optimizer: Solid Polymer Electrolyte Composition Optimization via Equivalent Circuit Modeling"
 version: 1.0.0
 date-released: 2026-10-28
-url: "https://github.com/EZONE42/ecm-spe-optimizer"
-repository-code: "https://github.com/EZONE42/ecm-spe-optimizer"
+url: "https://github.com/EZONE42/battery-spe-ecm-optimizer"
+repository-code: "https://github.com/EZONE42/battery-spe-ecm-optimizer"
 keywords:
   - "solid polymer electrolyte"
   - "equivalent circuit model"
