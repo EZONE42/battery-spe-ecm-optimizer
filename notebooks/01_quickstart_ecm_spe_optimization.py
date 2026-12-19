@@ -3,7 +3,7 @@
 
 Demonstrates:
 1. Translating bulk ionic conductivity (sigma) and transference number (t+) to cell ASR.
-2. Revealing the 44% concentration polarization bottleneck.
+2. Revealing the concentration polarization bottleneck (~40% of total ASR).
 3. Finding optimal EO:Li ratio at 25°C and 60°C.
 """
 import sys

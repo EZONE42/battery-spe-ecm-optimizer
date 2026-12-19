@@ -106,7 +106,7 @@ def cmd_transference(args) -> dict:
 
 
 def cmd_report(args=None) -> dict:
-    """Prints the 4-resistance cell breakdown demonstrating the 44% concentration polarization bottleneck."""
+    """Prints the 4-resistance cell breakdown and identifies the primary bottleneck (concentration polarization, ~40%)."""
     # Condition A: KIT BPE-LiTFSI experimental benchmark (55°C, EO:Li 15:1, L_sep 30 um, t+ 0.147)
     cell_bpe = CellParameters(L_sep=30e-4, L_cath=60e-4, eps=0.30, R_int=116.8, t_plus=0.147, i=1.5e-3)
     res_bpe = cell_resistance_breakdown(6.1e-5, cell=cell_bpe, include_conc=True)
@@ -120,7 +120,7 @@ def cmd_report(args=None) -> dict:
     print("=" * 76)
     print(f"  Membrane Bulk Resistance   (R_sep) : {res_bpe['R_sep']:6.2f} Ω·cm² ({res_bpe['share_sep']*100:4.1f}%)")
     print(f"  Cathode Porous TLM         (R_cath): {res_bpe['R_cath_TLM']:6.2f} Ω·cm² ({res_bpe['share_cath']*100:4.1f}%)")
-    print(f"  Concentration Polarization (R_conc): {res_bpe['R_conc']:6.2f} Ω·cm² ({res_bpe['share_conc']*100:4.1f}%)  <-- 1순위 병목 (43~44%)")
+    print(f"  Concentration Polarization (R_conc): {res_bpe['R_conc']:6.2f} Ω·cm² ({res_bpe['share_conc']*100:4.1f}%)  <-- 1순위 병목")
     print(f"  Interfacial Charge Transfer(R_int) : {res_bpe['R_int']:6.2f} Ω·cm² ({res_bpe['share_int']*100:4.1f}%)")
     print("  " + "-" * 72)
     print(f"  Total Area-Specific Resistance     : {res_bpe['ASR_total']:6.2f} Ω·cm² (100.0%)")
